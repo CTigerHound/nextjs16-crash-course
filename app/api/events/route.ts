@@ -6,8 +6,6 @@ import EventModel from '@/database/event.model';
 
 //
 
-export const runtime = "nodejs";
-
 export async function POST(req: NextRequest) { //post as in post-request
     try {
         await connectDB(); //the cache connection thing

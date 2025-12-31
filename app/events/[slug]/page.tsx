@@ -41,7 +41,7 @@ const EventDetailsPage = async ({params}: {params: Promise<{ slug: string }>})=>
 
     const bookings = 10;
 
-    const similarEvents: Evnt[] = await getSimilarEventsBySlug(slug);
+    //const similarEvents: Evnt[] = await getSimilarEventsBySlug(slug);
 
     return (
         <div id={"event"}>

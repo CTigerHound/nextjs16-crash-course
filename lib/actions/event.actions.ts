@@ -12,7 +12,7 @@ export const getSimilarEventsBySlug = async (slug: string) => {
 
         return await EventModel.find({
             _id: {$ne: event._id},
-            tags: {$in: event.tags},
+            //tags: {$in: event.tags},
         }).lean();
     } catch {
         return[];
