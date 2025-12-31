@@ -11,7 +11,7 @@ const Navbar = () => {
                 <ul>
                     <Link href='/'>Home</Link>
                     <Link href='/'>Events</Link>
-                    <Link href='/'>Create Even (Form)</Link>
+                    <Link href='/'>Create Event (Form)</Link>
                 </ul>
             </nav>
         </header>

@@ -2,6 +2,11 @@
 /*IF YOU DON"T DECLARE THE IMPORt, IT WORKS FINE??? HUH????*/
 @custom-variant dark (&:is(.dark *));
 
+label {
+  margin-top:1em;
+  margin-bottom:1em;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

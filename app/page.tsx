@@ -1,6 +1,6 @@
 import ExploreBtn from "@/components/ExploreBtn";
 import EventCard from "@/components/EventCard";
-import {events} from "@/lib/constants";
+import { Evnt } from "@/database";
 
 /*const events = [
     {
@@ -14,7 +14,16 @@ import {events} from "@/lib/constants";
     {image: '/images/event2.png', title: 'Event 2'},
 ]
 */
-const Page = () => {
+/*const {readFile} = require('fs').promises;
+async function hello() {
+    const file = await readFile("./test.txt", "utf8");
+}
+*/
+
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+async function Page () {
+    const response = await fetch(`${BASE_URL}/api/events`);
+    const {events} = await response.json();
     return (
         <section>
             <h1 className="text-center text-4xl">Welcome to <br/> Next.js 16</h1>
@@ -25,10 +34,10 @@ const Page = () => {
                 <h3>Featured Events</h3>
 
                 <ul className="events">
-                    {events.map((event) => (
+                    {events && events.length > 0 && events.map((event: Evnt) => (
                         <li key={event.title}>
                             <EventCard {...event} />
-                        </li> //spread event properties?? /*opening with parentheses instead of curlies makes an automatic return*/
+                        </li> //... just means EventCard {title=event.title, etc.} /*opening with parentheses instead of curlies makes an automatic return*/
                     ))}
                 </ul>
             </div>
